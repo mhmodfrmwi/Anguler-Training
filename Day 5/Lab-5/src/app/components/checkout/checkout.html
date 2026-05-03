@@ -1,0 +1,65 @@
+<form [formGroup]="checkoutForm" (ngSubmit)="Submit()">
+  <label>Full Name:</label>
+  <input formControlName="fullName" type="text" class="form-control" />
+  @if (checkoutForm.controls['fullName'].invalid && checkoutForm.controls['fullName'].touched) {
+    @if (checkoutForm.controls['fullName'].errors?.['required']) {
+      <p class="text-danger">Full Name is required</p>
+    }
+  }
+
+  <label>Email:</label>
+  <input formControlName="email" type="email" class="form-control" />
+  @if (checkoutForm.controls['email'].invalid && checkoutForm.controls['email'].touched) {
+    @if (checkoutForm.controls['email'].errors?.['required']) {
+      <p class="text-danger">Email is required</p>
+    }
+    @if (checkoutForm.controls['email'].errors?.['email']) {
+      <p class="text-danger">Valid email is required</p>
+    }
+  }
+
+  <div formGroupName="address">
+    <label>City:</label>
+    <input formControlName="city" type="text" class="form-control" />
+    @if (
+      checkoutForm.controls['address'].get('city')?.invalid &&
+      checkoutForm.controls['address'].get('city')?.touched
+    ) {
+      <p class="text-danger">City is required</p>
+    }
+
+    <label>Street:</label>
+    <input formControlName="street" type="text" class="form-control" />
+    @if (
+      checkoutForm.controls['address'].get('street')?.invalid &&
+      checkoutForm.controls['address'].get('street')?.touched
+    ) {
+      <p class="text-danger">Street is required</p>
+    }
+  </div>
+
+  <label>Payment Method:</label>
+  <select formControlName="paymentMethod" class="form-control">
+    <option value="">Select Payment Method</option>
+    <option value="credit">Credit Card</option>
+    <option value="paypal">PayPal</option>
+    <option value="cash">Cash on Delivery</option>
+  </select>
+  @if (
+    checkoutForm.controls['paymentMethod'].invalid && checkoutForm.controls['paymentMethod'].touched
+  ) {
+    <p class="text-danger">Payment Method is required</p>
+  }
+
+  <button type="submit" class="btn btn-primary mt-3">Submit Order</button>
+</form>
+
+@if (orderData) {
+  <div class="alert alert-info mt-4">
+    <h4>Order Summary:</h4>
+    <p>Name: {{ orderData.fullName }}</p>
+    <p>Email: {{ orderData.email }}</p>
+    <p>Address: {{ orderData.address.city }}, {{ orderData.address.street }}</p>
+    <p>Payment: {{ orderData.paymentMethod }}</p>
+  </div>
+}

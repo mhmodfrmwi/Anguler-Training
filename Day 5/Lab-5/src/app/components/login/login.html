@@ -1,0 +1,23 @@
+<form (ngSubmit)="onSubmit()">
+  <label>Email:</label>
+  <input type="email" [formField]="loginForm.email" class="form-control" />
+  @if (loginForm.email().invalid() && loginForm.email()?.touched()) {
+    <ul class="text-danger mt-1">
+      @for (error of loginForm.email().errors(); track $index) {
+        <li>{{ error.message }}</li>
+      }
+    </ul>
+  }
+
+  <label>Password:</label>
+  <input type="password" [formField]="loginForm.password" class="form-control" />
+  @if (loginForm.password().invalid() && loginForm.password()?.touched()) {
+    <ul class="text-danger mt-1">
+      @for (error of loginForm.password().errors(); track $index) {
+        <li>{{ error.message }}</li>
+      }
+    </ul>
+  }
+
+  <button type="submit" class="btn btn-primary mt-3">Login</button>
+</form>

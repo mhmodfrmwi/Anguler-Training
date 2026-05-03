@@ -6,41 +6,16 @@
     <option value="classic">Classic</option>
     <option value="luxury">Luxury</option>
   </select>
+
   <div class="row g-4">
     @for (product of filteredProducts(); track product.id) {
-      <div class="col-md-3">
-        <div class="card h-100 border-0 shadow rounded-4 overflow-hidden position-relative">
-          <span
-            class="badge position-absolute top-0 start-0 m-3 px-3 py-2 z-1"
-            [class]="product.inStock ? ' bg-success' : ' bg-danger '"
-            >{{ product.inStock ? 'In Stock' : 'Out of Stock' }}</span
-          >
-          <img
-            [src]="product?.image"
-            class="card-img-top"
-            [attr.alt]="product?.name"
-            style="height: 220px; object-fit: cover"
-          />
-          <div class="card-body text-center bg-light d-flex flex-column">
-            <h5 class="card-title fw-bold">{{ product?.name }}</h5>
-            <p
-              class="card-text fw-bold fs-5 mb-4"
-              [style.color]="product.price < 100 ? 'red' : 'green'"
-            >
-              ${{ product?.price }}
-            </p>
-            <button
-              class="btn btn-dark rounded-pill mt-auto fw-semibold w-100 py-2"
-              (click)="addToCart()"
-              [disabled]="!product.inStock"
-            >
-              Add to Cart
-            </button>
-          </div>
-        </div>
+      <div class="col-md-3 col-sm-6">
+        <app-productcard [product]="product"></app-productcard>
       </div>
     } @empty {
-      <p class="text-center">No products available.</p>
+      <div class="col-12">
+        <p class="text-center">No products available.</p>
+      </div>
     }
   </div>
 </div>

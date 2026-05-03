@@ -1,0 +1,38 @@
+<div
+  class="card h-100 border-0 shadow rounded-4 overflow-hidden position-relative"
+  [routerLink]="['/products', product?.id]"
+>
+  <span
+    class="badge position-absolute top-0 start-0 m-3 px-3 py-2 z-1"
+    [class]="product?.inStock ? ' bg-success' : ' bg-danger '"
+    >{{ product?.inStock ? 'In Stock' : 'Out of Stock' }}</span
+  >
+  <img
+    [src]="product?.imageUrl"
+    class="card-img-top"
+    [attr.alt]="product?.name"
+    style="height: 220px; object-fit: cover"
+    appScaleElement
+  />
+  <div class="card-body text-center bg-light d-flex flex-column">
+    <h5 class="card-title fw-bold" appHoverText>{{ product?.name }}</h5>
+    <p class="card-text text-muted mb-2" [title]="product?.description">
+      {{ product?.description | truncate: 20 }}
+    </p>
+
+    <p
+      class="card-text fw-bold fs-5 mb-4"
+      [style.color]="(product?.price ?? 0) < 100 ? 'red' : 'green'"
+    >
+      ${{ product?.price }}
+    </p>
+    <p class="mb-2">{{ product?.rate ?? 0 | star: 5 }}</p>
+    <button
+      class="btn btn-dark rounded-pill mt-auto fw-semibold w-100 py-2"
+      (click)="addToCart()"
+      [disabled]="!product?.inStock"
+    >
+      Add to Cart
+    </button>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+@if (product) {
+  <div class="container mt-5 mb-5">
+    <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+      <div class="row g-0 align-items-center p-4">
+        <div class="col-md-5 text-center">
+          <img [src]="product.imageUrl" class="img-fluid rounded-3 shadow-sm" alt="Product Image" />
+        </div>
+
+        <div class="col-md-7 p-4">
+          @if (product.quantity > 0) {
+            <span class="badge bg-success mb-2 px-3 py-2 fs-6"
+              >In Stock ({{ product.quantity }})</span
+            >
+          } @else {
+            <span class="badge bg-danger mb-2 px-3 py-2 fs-6">Out of Stock</span>
+          }
+
+          <h1 class="fw-bold mb-3">{{ product.name }}</h1>
+          <h3 class="text-primary fw-bold mb-3">${{ product.price }}</h3>
+
+          <p class="text-muted lh-lg mb-4">{{ product.description }}</p>
+
+          <hr class="text-muted mb-4" />
+
+          <div class="d-flex gap-3">
+            <button
+              class="btn btn-primary btn-lg px-4 shadow-sm"
+              [disabled]="product.quantity === 0"
+            >
+              Add to Cart 🛒
+            </button>
+            <button class="btn btn-outline-dark btn-lg px-4" routerLink="/products">
+              Back to Products 🔙
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="text-center mt-5">
+    <h2 class="text-danger">Product Not Found! 😢</h2>
+    <button class="btn btn-dark mt-3" routerLink="/products">Back to Products</button>
+  </div>
+}

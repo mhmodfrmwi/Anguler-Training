@@ -1,0 +1,62 @@
+<form #contactForm="ngForm" (ngSubmit)="submitForm(contactForm)">
+  <label>Name:</label>
+  <input
+    type="text"
+    name="name"
+    ngModel
+    required
+    minlength="3"
+    #nameCtrl="ngModel"
+    class="form-control"
+  />
+  @if (nameCtrl.invalid && nameCtrl.touched) {
+    @if (nameCtrl.errors?.['required']) {
+      <p class="text-danger">Name is required</p>
+    }
+    @if (nameCtrl.errors?.['minlength']) {
+      <p class="text-danger">
+        Minimum length is {{ nameCtrl.errors?.['minlength'].requiredLength }}
+      </p>
+    }
+  }
+
+  <label>Email:</label>
+  <input
+    type="email"
+    name="email"
+    ngModel
+    required
+    email
+    #emailCtrl="ngModel"
+    class="form-control"
+  />
+  @if (emailCtrl.invalid && emailCtrl.touched) {
+    @if (emailCtrl.errors?.['required']) {
+      <p class="text-danger">Email is required</p>
+    }
+    @if (emailCtrl.errors?.['email']) {
+      <p class="text-danger">Valid email is required</p>
+    }
+  }
+
+  <label>Message:</label>
+  <textarea name="message" ngModel required #messageCtrl="ngModel" class="form-control"></textarea>
+  @if (messageCtrl.invalid && messageCtrl.touched) {
+    @if (messageCtrl.errors?.['required']) {
+      <p class="text-danger">Message is required</p>
+    }
+  }
+
+  <button type="submit" class="btn btn-primary mt-3" [disabled]="contactForm.invalid">
+    Submit
+  </button>
+</form>
+
+@if (submittedData) {
+  <div class="alert alert-success mt-4">
+    <h4>Submitted Data:</h4>
+    <p>Name: {{ submittedData.name }}</p>
+    <p>Email: {{ submittedData.email }}</p>
+    <p>Message: {{ submittedData.message }}</p>
+  </div>
+}
